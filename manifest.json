@@ -1,0 +1,1 @@
+{"name": "Paint EDU", "short_name": "Paint EDU", "start_url": "./", "display": "standalone", "background_color": "#ffffff", "theme_color": "#f9f9f9", "lang": "uk", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
