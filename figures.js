@@ -36,6 +36,17 @@
   ];
   const solarIds=new Set(solarEntries.map(([id])=>id));
   const isSolar=id=>solarIds.has(id);
+  const solarAtlas=new Image(), solarAtlasTile=384, solarAtlasCols=5;
+  const solarIndex=new Map(solarEntries.map(([id],i)=>[id,i]));
+  let solarAtlasStatus='loading';
+  const solarAtlasReady=new Promise(resolve=>{
+    solarAtlas.addEventListener('load',()=>{
+      solarAtlasStatus=solarAtlas.naturalWidth===1920&&solarAtlas.naturalHeight===768?'ready':'error';
+      resolve();
+    },{once:true});
+    solarAtlas.addEventListener('error',()=>{solarAtlasStatus='error';resolve();},{once:true});
+  });
+  solarAtlas.src=new URL('solar-stamps-v91.webp',document.currentScript.src).href;
   const isColored=id=>isStamp(id)||id==='rainbow';
 
   const illustrated=new Map(themes.flatMap(([, entries])=>entries.map(([id,name,keys,path])=>[id,{keys,path}])));
@@ -277,6 +288,12 @@
         }
         return true;
       }
+      if(solarAtlasStatus==='ready'){
+        const i=solarIndex.get(id);
+        ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+        ctx.drawImage(solarAtlas,(i%solarAtlasCols)*solarAtlasTile,Math.floor(i/solarAtlasCols)*solarAtlasTile,solarAtlasTile,solarAtlasTile,-1,-1,2,2);
+        return true;
+      }
       const kind=id.slice(6);
       const disc=(x,y,rx,ry,color)=>{
         ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,rad);ctx.fill();
@@ -417,6 +434,7 @@
       for (const [id,name] of entries) {
         const btn=el('button','pf-choice'); btn.type='button';btn.dataset.figure=id;btn.title=name;
         btn.setAttribute('aria-pressed','false');
+        if(isSolar(id)&&solarAtlasStatus==='loading')btn.disabled=true;
         const icon=el('canvas');icon.setAttribute('aria-hidden','true');drawIcon(icon,id);
         btn.append(icon,el('span',null,name));
         btn.addEventListener('click',()=>{select(id);dialog.close();onSelect(id);});
@@ -443,8 +461,18 @@
       sub.textContent=stampsMode
         ? (Number(category.value)===solarCategory?'Дотик — штамп. Потягніть для розміру. Планети не в масштабі.':'Один дотик ставить штамп. Потягніть, щоб вибрати розмір.')
         : `Фігур: ${n}${selected?' · Вибрано: '+label(selected):''}`;
+      if(stampsMode&&Number(category.value)===solarCategory&&solarAtlasStatus!=='ready'){
+        sub.textContent=solarAtlasStatus==='loading'?'Завантажуємо зображення планет…':'Не вдалося завантажити зображення. Доступні схематичні штампи.';
+      }
       dialog.scrollTop=0;
     }
+    solarAtlasReady.then(()=>{
+      for(const [id] of solarEntries){
+        const btn=buttons.get(id);if(!btn)continue;
+        drawIcon(btn.querySelector('canvas'),id);btn.disabled=false;
+      }
+      if(dialog.open&&stampsMode&&Number(category.value)===solarCategory)filter();
+    });
     search.addEventListener('input',filter);
     category.addEventListener('change',()=>{lastCategory[stampsMode?'stamps':'figures']=category.value;filter()});
     function show(stamps) {
@@ -473,7 +501,7 @@
     dialog.addEventListener('keydown',event=>{
       const current=event.target.closest?.('button[data-figure]');
       if(!current||!['ArrowRight','ArrowLeft','ArrowDown','ArrowUp','Home','End'].includes(event.key))return;
-      const visible=[...buttons.values()].filter(b=>!b.hidden);
+      const visible=[...buttons.values()].filter(b=>!b.hidden&&!b.disabled);
       const idx=visible.indexOf(current);
       const columns=getComputedStyle(current.parentElement).gridTemplateColumns.split(' ').length;
       const offset={ArrowRight:1,ArrowLeft:-1,ArrowDown:columns,ArrowUp:-columns};
