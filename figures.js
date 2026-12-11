@@ -36,6 +36,16 @@
   ];
   const solarIds=new Set(solarEntries.map(([id])=>id));
   const isSolar=id=>solarIds.has(id);
+  const solarKm=Object.freeze(Object.fromEntries(solarEntries.map(([id],i)=>[id,[1393000,4879,12104,12756,6792,142984,120536,51118,49528,3475][i]])));
+  function solarDiameter(id,level,mode) {
+    const km=solarKm[id], size=Number(level);
+    if(!km||!(size>0)||mode==='free'||(mode==='planets'&&id==='solar-sun'))return null;
+    return mode==='sun'?size*20*km/solarKm['solar-sun']:size*km/solarKm['solar-earth'];
+  }
+  function solarArtworkSize(id,diameter){
+    const fractions=solarAtlasStatus==='ready'?(id==='solar-saturn'?.4364:id==='solar-jupiter'?.8898:.89):(id==='solar-saturn'?.60:id==='solar-sun'?.69:.85);
+    return diameter/fractions;
+  }
   const solarAtlas=new Image(), solarAtlasTile=384, solarAtlasCols=5;
   const solarIndex=new Map(solarEntries.map(([id],i)=>[id,i]));
   let solarAtlasStatus='loading';
@@ -459,7 +469,7 @@
       });
       empty.hidden=n>0;
       sub.textContent=stampsMode
-        ? (Number(category.value)===solarCategory?'Дотик — штамп. Потягніть для розміру. Планети не в масштабі.':'Один дотик ставить штамп. Потягніть, щоб вибрати розмір.')
+        ? (Number(category.value)===solarCategory?'Дотик — штамп. Потягніть для розміру. Штампи зберігають пропорції; відстані задаєте ви.':'Один дотик ставить штамп. Потягніть, щоб вибрати розмір.')
         : `Фігур: ${n}${selected?' · Вибрано: '+label(selected):''}`;
       if(stampsMode&&Number(category.value)===solarCategory&&solarAtlasStatus!=='ready'){
         sub.textContent=solarAtlasStatus==='loading'?'Завантажуємо зображення планет…':'Не вдалося завантажити зображення. Доступні схематичні штампи.';
@@ -510,5 +520,5 @@
     });
     return {select,close:()=>{if(dialog.open)dialog.close();}};
   }
-  window.PaintFigures = Object.freeze({render,path,label,isOpen,has,isSolar,isStamp,isColored,drawColor,count:shapes.size});
+  window.PaintFigures = Object.freeze({render,path,label,isOpen,has,isSolar,isStamp,isColored,drawColor,solarDiameter,solarArtworkSize,solarEntries,count:shapes.size});
 })();

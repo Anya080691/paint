@@ -9,3 +9,5 @@ The Solar System stamps are adaptations of these 2K textures: Sun, Mercury, Venu
 Colour reference for Uranus and Neptune: [University of Oxford, New images reveal what Neptune and Uranus really look like](https://www.ox.ac.uk/news/2024-01-05-new-images-reveal-what-neptune-and-uranus-really-look-0). No Oxford image files were embedded.
 
 Це навчальні візуалізації, а не фотографії, зроблені одночасно. Кольори приблизні. Розміри зображень і відстані на полотні не в масштабі.
+
+Diameter data: [NASA Planetary Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/) and [NASA Sun diameter](https://nssdc.gsfc.nasa.gov/planetary/education/schoolyard_ss/sss_sunm.html). Saturn is scaled by the planet disk diameter, not the outer rings.
