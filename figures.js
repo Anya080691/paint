@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const themes = [["Зима і свята",[["snowflake","Сніжинка","сніг крига лід","radial"],["treefir","Ялинка","смерека хвоя дерево різдво","M50 3L71 31L62 31L81 55L69 55L94 82L58 82L58 98L42 98L42 82L6 82L31 55L19 55L38 31L29 31Z"],["snowman","Сніговик","сніг баба","M27 30Q27 16 38 12L38 3L62 3L62 12Q73 16 73 30Q73 39 66 45C83 49 92 61 92 74C92 90 74 97 50 97C26 97 8 90 8 74C8 61 17 49 34 45Q27 39 27 30Z M30 22L70 22 M43 29L44 29 M56 29L57 29 M45 36L60 35 M48 62L52 62 M48 75L52 75"],["gift","Подарунок","коробка бантик","M13 40L87 40L87 94L13 94Z M7 40L7 29L93 29L93 40Z M44 29L44 94 M56 29L56 94 M50 28C16 32 20 4 32 7Q43 8 50 28C84 32 80 4 68 7Q57 8 50 28"],["mitten","Рукавичка","рукавиця зима","M30 78L12 57Q5 48 14 40Q20 36 30 47L30 24C30 11 43 5 56 5C74 5 82 15 82 30L82 59Q82 69 70 79L70 94L30 94Z M30 79L70 79"],["bellfest","Дзвіночок","дзвін різдво","M45 10Q50 0 55 10L55 15C74 16 80 37 80 65L93 82L7 82L20 65C20 37 26 16 45 15Z M41 82Q42 97 50 97Q58 97 59 82"],["bauble","Ялинкова кулька","іграшка куля прикраса","M43 15L43 7L57 7L57 15L62 15L62 27C101 44 90 97 50 97C10 97 0 44 38 27L38 15Z M38 27L62 27 M18 54Q50 73 82 54 M17 65Q50 85 83 65"],["hatwinter","Зимова шапка","головний убір","M34 24Q29 13 37 10Q40 2 48 8Q57 0 63 9Q74 9 69 23Q91 40 90 73L94 73L94 92L6 92L6 73L10 73Q9 41 34 24Z M10 73L90 73"]]],["Небо і погода",[["raincloud","Дощова хмаринка","дощ хмара опади","M20 62C1 62 4 38 21 36C22 20 42 16 52 27C65 10 86 23 86 36C103 40 100 62 83 62Z M25 72L20 88 M47 72L42 88 M69 72L64 88 M88 72L83 88"],["fluffcloud","Пухнаста хмаринка","хмара велика купчаста","M19 80C2 82 0 61 12 54C3 43 16 27 29 31C28 14 51 7 60 22C72 14 88 26 86 40C102 42 101 58 93 65C96 77 80 83 67 76C53 87 38 83 32 77Q25 82 19 80Z"],["rainbow","Веселка","дуга кольори райдуга","M4 81C4 11 96 11 96 81L83 81C83 30 17 30 17 81Z M30 81C30 47 70 47 70 81L59 81C59 63 41 63 41 81Z"],["wind","Вітер","погода повітря","M3 39L58 39C81 39 78 3 58 9Q51 11 50 18 M7 54L84 54C102 54 102 84 83 83Q77 83 74 76 M2 69L49 69C66 69 66 95 50 93"],["planet","Планета з кільцем","сатурн космос","M17 48C17 17 40 10 56 14C75 19 86 34 82 58C78 81 52 92 32 81Q17 71 17 48Z M16 42C-14 56 6 71 47 65C84 59 113 41 82 37"],["comet","Комета","космос метеор зоря","M67 33C94 25 102 59 84 72C74 80 57 75 53 61L6 46L58 48L25 22L66 38Z M15 71L48 68"],["hotair","Повітряна куля","політ кошик","M49 5C94 5 95 47 70 64L61 77L61 92L39 92L39 77L30 64C4 47 6 5 49 5Z M39 77L61 77 M50 5C28 12 28 49 44 67 M50 5C72 12 72 49 56 67"],["rocket","Ракета","космос політ","M50 4Q76 24 68 63L85 82L62 78L59 87L41 87L38 78L15 82L32 63Q24 24 50 4Z M50 30C63 30 63 49 50 49C37 49 37 30 50 30Z M47 92L47 98 M53 92L53 98"]]],["Природа і тварини",[["leaf","Листочок","лист рослина осінь","M10 87Q14 49 30 29C49 10 73 21 94 6C93 31 99 55 77 72Q60 84 16 83Z M12 92Q42 61 77 28 M36 67L35 48 M54 54L75 53"],["flower","Квітка","ромашка рослина","M50 31C36 7 62 1 64 23Q64 27 60 34C85 19 99 44 77 49Q72 51 67 49C89 61 73 84 58 68Q54 63 54 60C58 87 29 86 35 64Q36 59 40 56C16 74 6 48 28 42Q34 39 40 43C18 35 28 14 43 22Q47 25 50 31Z M50 41C62 41 62 59 50 59C38 59 38 41 50 41Z"],["butterfly","Метелик","комаха крила","M46 43C20 6 2 15 6 44Q8 59 28 60C0 81 25 93 41 71L46 62Q46 79 50 79Q54 79 54 62L59 71C75 93 100 81 72 60Q92 59 94 44C98 15 80 6 54 43Q50 39 46 43Z M48 42Q43 28 37 25 M52 42Q57 28 63 25"],["fish","Рибка","риба море вода","M6 50Q36 12 67 40L93 24L93 76L67 60Q36 88 6 50Z M24 48L26 48 M40 37Q48 50 40 63"],["cat","Котик","кіт кошеня тварина","M15 49L11 10L39 32Q50 28 61 32L89 10L85 49C103 76 81 92 50 92C19 92 -3 76 15 49Z M33 56L34 56 M66 56L67 56 M44 66L56 66L50 72Z M14 63L28 66 M14 73L29 72 M86 63L72 66 M86 73L71 72"],["owl","Сова","птах пташка","M18 45L14 13L33 25Q50 19 67 25L86 13L82 45C98 84 74 95 50 95C26 95 2 84 18 45Z M39 38C56 38 56 61 39 61C22 61 22 38 39 38Z M61 38C78 38 78 61 61 61C44 61 44 38 61 38Z M44 63L56 63L50 71Z"],["mushroom","Гриб","ліс грибок","M8 55C8 30 26 12 50 12C74 12 92 30 92 55Z M41 55L36 85Q50 94 64 85L59 55 M31 32L32 32 M50 24L51 24 M68 39L69 39"],["oak","Листяне дерево","дуб стовбур ліс","M43 72C20 84 5 65 14 52C0 34 14 17 30 20C37 1 59 1 67 16C84 13 99 29 90 45C104 62 88 82 64 73L60 95L39 95Z M43 72L45 55 M64 73L59 55 M45 59L33 49 M59 59L71 47"]]],["Казки і місто",[["castle","Казковий замок","фортеця вежа","M7 31L17 31L17 41L26 41L26 31L36 31L36 49L40 49L40 15L49 15L49 25L57 25L57 15L66 15L66 49L73 49L73 31L83 31L83 41L92 41L92 31L98 31L98 93L7 93Z M43 93L43 78C43 66 64 66 64 78L64 93 M19 58L26 58L26 67L19 67Z M81 58L88 58L88 67L81 67Z"],["crown","Корона","принцеса король казка","M7 31L27 48L36 22L50 42L64 22L73 48L93 31L82 81L18 81Z M17 68L83 68 M47 55L50 51L53 55L50 59Z"],["house","Будиночок","хата будинок дім","M5 46L50 8L69 24L69 13L81 13L81 34L95 46L85 46L85 93L15 93L15 46Z M42 93L42 65L59 65L59 93 M23 56L36 56L36 69L23 69Z M66 56L78 56L78 69L66 69Z"],["wand","Чарівна паличка","магія зірка казка","M66 8L74 25L93 26L79 39L83 58L66 49L49 58L52 39L39 26L58 25Z M55 50L16 95L7 88L48 44 M80 72L80 89 M72 80L88 80"],["boat","Вітрильник","кораблик човен море","M7 70L95 70L79 91L23 91Z M49 13L49 65 M43 17L12 60L43 60Z M55 23L81 60L55 60Z"],["train","Паровоз","поїзд потяг транспорт","M13 74L13 44L26 44L26 29L19 29L19 20L38 20L38 29L34 29L34 44L57 44L57 22L88 22L88 74L95 74L95 82L6 82L6 74Z M64 30L81 30L81 45L64 45Z M20 83C20 99 36 99 36 83 M63 83C63 99 81 99 81 83"],["car","Автомобіль","машина транспорт","M6 74L6 59L15 48L27 24L64 24L81 48L93 54L96 74L79 74C78 91 58 91 57 74L37 74C36 91 16 91 15 74Z M19 48L77 48 M48 25L48 48 M21 72C21 65 31 65 31 72C31 80 21 80 21 72Z M62 72C62 65 73 65 73 72C73 80 62 80 62 72Z"],["kitesky","Повітряний змій","змій ромб іграшка","M54 6L83 30L54 64L23 30Z M54 6L54 64 M23 30L83 30 M54 64C44 77 27 68 27 81Q30 91 13 96 M35 74L24 68L22 77Z M25 88L14 85L15 93Z"]]]];
   const groups = [
     ['Лінії та з’єднувачі', [
       ['line','Пряма'],['linearrow','Лінія зі стрілкою'],['linedouble','Лінія з двома стрілками'],['elbow','Кутовий з’єднувач'],['elbowarrow','Кутовий з’єднувач зі стрілкою'],['elbowdouble','Подвійний кутовий з’єднувач'],['curve','Сполучна крива'],['curvearrow','Крива зі стрілкою'],['wave','Хвиля'],['arch','Дуга'],['zigzag','Зигзаг']
@@ -23,11 +24,14 @@
       ['star4','Зірка з 4 променями'],['star','Зірка з 5 променями'],['star6','Зірка з 6 променями'],['star8','Зірка з 8 променями'],['star10','Зірка з 10 променями'],['star12','Зірка з 12 променями'],['star16','Зірка з 16 променями'],['seal','Зубчаста печатка'],['ribbon','Стрічка'],['ribbonwave','Хвиляста стрічка'],['banner','Сувій']
     ]]
   ];
+  const standardCount=groups.length;
+  const illustrated=new Map(themes.flatMap(([, entries])=>entries.map(([id,name,keys,path])=>[id,{keys,path}])));
+  groups.push(...themes.map(([group,entries])=>[group,entries.map(([id,name])=>[id,name])]));
   const shapes = new Map(groups.flatMap(([, entries]) => entries));
   const openShapes = new Set(groups[0][1].map(([id]) => id));
   const has = id => shapes.has(id);
   const label = id => shapes.get(id) || 'Фігура';
-  const isOpen = id => openShapes.has(id);
+  const isOpen = id => openShapes.has(id)||id==='snowflake'||id==='wind';
   const rad = Math.PI * 2;
   const shapeArrow = [[0,.33],[.61,.33],[.61,0],[1,.5],[.61,1],[.61,.67],[0,.67]];
   const arrowDouble = [[0,.5],[.28,0],[.28,.31],[.72,.31],[.72,0],[1,.5],[.72,1],[.72,.69],[.28,.69],[.28,1]];
@@ -71,6 +75,21 @@
     const end = direction?.b || {x:x+w,y:y+h};
     const px=p.x,py=p.y,ex=end.x,ey=end.y;
     const isRight=ex>=px?1:-1;
+    if(illustrated.has(type)){
+      const spec=illustrated.get(type).path;
+      if(spec==='radial'){
+        for(let i=0;i<6;i++){
+          const a=i*rad/6-Math.PI/2, dx=Math.cos(a),dy=Math.sin(a);
+          const point=(distance,side=0)=>[.5+dx*distance-dy*side,.5+dy*distance+dx*side];
+          m(.5,.5);l(...point(.47));
+          for(const d of [.23,.34]){m(...point(d+.093,.078));l(...point(d));l(...point(d+.093,-.078))}
+        }
+      }else for(const part of spec.match(/[MLQCZ][^MLQCZ]*/g)){
+        const n=part.slice(1).trim().split(/\s+/).filter(Boolean).map(v=>Number(v)/100);
+        ({M:m,L:l,Q:q,C:b,Z:close})[part[0]](...n);
+      }
+      return true;
+    }
     switch(type) {
       case 'line': case 'linearrow': case 'linedouble':
         ctx.moveTo(px,py);ctx.lineTo(ex,ey);
@@ -234,6 +253,7 @@
     const fields=el('div','pf-fields');
     const search=el('input'); search.type='search';search.placeholder='Знайти фігуру';search.setAttribute('aria-label','Знайти фігуру');
     const category=el('select');category.setAttribute('aria-label','Категорія фігур');category.add(new Option('Усі категорії',''));
+    category.add(new Option('Для малюнків','drawings'));
     groups.forEach(([group],i)=>category.add(new Option(group,String(i))));
     fields.append(search,category);
     const sub=el('p','pf-sub'); sub.setAttribute('aria-live','polite');
@@ -281,7 +301,7 @@
       sections.forEach(({group,section,entries},i)=>{
         let visible=0;
         entries.forEach(([id,name])=>{
-          const match=(category.value===''||Number(category.value)===i)&&words.every(word=>normal(name+' '+group).includes(word));
+          const match=(category.value===''||(category.value==='drawings'?i>=standardCount:Number(category.value)===i))&&words.every(word=>normal(name+' '+group+' '+(illustrated.get(id)?.keys||'')).includes(word));
           buttons.get(id).hidden=!match;
           if(match)visible++;
         });
